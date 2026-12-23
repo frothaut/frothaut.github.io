@@ -1,0 +1,228 @@
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans.woff2) format("woff2");font-weight:400 800;font-display:swap;}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed.woff2) format("woff2");font-weight:600 900;font-display:swap;}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+[hidden]{display:none !important;}
+
+:root{
+  color-scheme:light;
+  --schild:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --text:"Sofia Sans",system-ui,sans-serif;
+  --himmel-oben:#8cc3d6; --himmel-unten:#d9ebe6;
+  --tinte:#17303a; --tinte-weich:#35525d;
+  --kupfer:#4f9c88; --kupfer-dunkel:#357464;
+  --sandstein:#e6d2a8; --sockel:#cbb894; --kaimauer:#8b8577;
+  --wasser:#3b7486; --welle:#8fc0c9;
+  --glas:#31505e; --glas-text:#f1f7f5; --rahmen:#ecdcb8;
+  --licht:#ffcf57; --licht-text:#3a1d05;
+  --luke:#2f6f60; --luke-text:#eaf6f0;
+  --fern1:#6f9ba6; --fern2:#8bb5bf; --elphi:#8f4535; --elphiglas:#c9e3e6;
+  --rot:#c91c24; --papier:#fff8e6;
+  --schatten:0;
+}
+html[data-licht="nacht"]{
+  color-scheme:dark;
+  --himmel-oben:#0c1734; --himmel-unten:#2d3a66;
+  --tinte:#f3ecd9; --tinte-weich:#c3cbdf;
+  --kupfer:#2c5f5c; --kupfer-dunkel:#1c4344;
+  --sandstein:#8f8168; --sockel:#5b5348; --kaimauer:#38393f;
+  --wasser:#12283f; --welle:#3d6480;
+  --glas:#10182a; --glas-text:#b9c6dc; --rahmen:#8a7c62;
+  --luke:#1f4c48; --luke-text:#cfe6dd;
+  --fern1:#445587; --fern2:#36467a; --elphi:#4a2529; --elphiglas:#3c527f;
+  --schatten:.42;
+}
+
+body{
+  font-family:var(--text);font-size:17px;line-height:1.45;color:var(--tinte);
+  background:linear-gradient(var(--himmel-oben),var(--himmel-unten) 620px) var(--himmel-unten);
+  background-repeat:no-repeat;
+  padding-bottom:calc(120px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+button,input,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px #10182a;}
+
+[data-licht="nacht"] body::before{ /* Sterne */
+  content:"";position:absolute;z-index:-1;inset:0 0 auto;height:520px;
+  background:radial-gradient(circle,#fff 1.1px,transparent 1.6px) 20px 30px/170px 130px,radial-gradient(circle,#c9d6ff .9px,transparent 1.4px) 90px 70px/230px 190px,radial-gradient(circle,#ffe9b8 1px,transparent 1.5px) 140px 10px/310px 240px;
+  -webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);
+}
+
+/* ---- Kopf ---- */
+.kopf{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 24px;max-width:1360px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px) 0;}
+h1{font-family:var(--schild);font-weight:900;font-size:clamp(54px,10.500vw,148px);line-height:.84;letter-spacing:-.01em;text-wrap:balance;}
+#untertitel{max-width:34em;margin-top:16px;font-size:clamp(17px,1.500vw,20px);color:var(--tinte-weich);}
+.panorama{grid-column:1/-1;margin:clamp(-60px,-3vw,-8px) calc(clamp(16px,3vw,40px) * -1) 0;height:clamp(230px,30vw,400px);pointer-events:none;}
+.panorama svg{display:block;width:100%;height:100%;}
+
+.knopf{position:relative;z-index:1;align-self:start;display:grid;justify-items:center;gap:8px;padding:12px 12px 8px;border-radius:8px;background:#e9e4d6;color:#1e2a30;box-shadow:inset 0 0 0 2px #b9b19c,0 3px 0 #8d8672;}
+.knopf-kappe{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#7fe3a0,#1f9d4d 62%);box-shadow:0 5px 0 #11602d,0 0 0 6px #2b3035;transition:transform .08s,box-shadow .08s;}
+.knopf:active .knopf-kappe{transform:translateY(4px);box-shadow:0 1px 0 #11602d,0 0 0 6px #2b3035;}
+.knopf-schild{margin-top:6px;font-family:var(--schild);font-weight:800;font-size:19px;line-height:1;white-space:nowrap;}
+
+/* ---- Zeichnungen ---- */
+.fern1{fill:var(--fern1);} .fern2{fill:var(--fern2);}
+.seile path,.tau{stroke:var(--fern2);stroke-width:1.5;fill:none;} .tau{stroke:var(--fern1);stroke-width:3;}
+.kupfer{fill:var(--kupfer);} .kupferlinie{stroke:var(--kupfer);} .falz{stroke:var(--kupfer-dunkel);stroke-width:1.500;fill:none;}
+.sandstein{fill:var(--sandstein);} .sandsteinlinie{stroke:var(--sandstein);} .gold{fill:var(--licht);}
+.sockel{fill:var(--sockel);} .kaimauer{fill:var(--kaimauer);} .wasser{fill:var(--wasser);} .welle{stroke:var(--welle);fill:none;stroke-linecap:round;}
+.auge{fill:var(--glas);} .sprosse{stroke:var(--rahmen);stroke-width:1.500;} .lukenholz{fill:var(--luke);}
+.uhr{fill:#f4efe2;} .glas{fill:var(--elphiglas);} .glaslicht{fill:#fff;} .fensterloch{fill:#2b1a18;opacity:.6;} .zuglicht{fill:#35525f;}
+[data-licht="nacht"] :is(.uhr,.glaslicht,.auge){fill:var(--licht);}
+[data-licht="nacht"] .zuglicht{fill:#fff0b0;}
+[data-licht="nacht"] .fensterloch{fill:#e09a3c;opacity:.75;}
+[data-licht="nacht"] .lampe{filter:drop-shadow(0 0 5px #ffcf57);}
+.bahn-zug{transform:translateX(620px);animation:fahrt 34s linear -13s infinite;}
+@keyframes fahrt{from{transform:translateX(-480px);}to{transform:translateX(1640px);}}
+
+/* ---- Baustelle und Legende ---- */
+main{max-width:1360px;margin:0 auto;}
+.hinweis{margin:28px clamp(16px,3vw,40px) 0;padding:14px 18px;border-radius:6px;background:var(--papier);color:#2a2115;border-left:10px solid var(--rot);}
+.baustelle{display:flex;align-items:flex-end;gap:20px;margin:36px clamp(16px,3vw,40px) 0;border-bottom:10px solid;border-image:repeating-linear-gradient(-55deg,#d8232a 0 16px,#fff 16px 32px) 10;}
+.bau-bild{flex:none;width:150px;--ziegel:#a04331;} .bau-bild svg{display:block;}
+.baustelle p{padding-bottom:14px;}
+.baustelle strong{display:block;font-family:var(--schild);font-weight:800;font-size:28px;line-height:1.05;}
+.legende{list-style:none;display:flex;flex-wrap:wrap;gap:12px 32px;margin:28px clamp(16px,3vw,40px) 0;}
+.legende li{display:flex;align-items:center;gap:12px;}
+.legende .probe{flex:none;display:grid;place-items:center;width:38px;height:42px;cursor:default;}
+
+/* ---- Speicher ---- */
+.speicher{overflow-x:clip;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;row-gap:52px;margin-top:44px;user-select:none;-webkit-user-select:none;}
+.haus{container-type:inline-size;position:relative;--ziegel:var(--ziegel-tag);}
+.haus h2{position:absolute;left:0;right:0;top:0;height:32.500cqw;display:flex;align-items:flex-end;justify-content:center;padding:0 0 1.300cqw 15cqw;font-family:var(--schild);font-weight:900;font-size:11.500cqw;line-height:.8;color:#fbeecb;pointer-events:none;}
+[data-licht="nacht"] .haus h2{color:#e9d7ab;}
+.giebel,.kai{display:block;width:100%;height:auto;overflow:visible;}
+.kai{width:calc(100% + 1px);position:relative;} /* 1px Überlappung gegen Haarlinien */
+.giebel{margin-bottom:-1px;} .kai{margin-top:-1px;}
+.fassade{
+  padding:1cqw 2.400cqw 2.800cqw;background-color:var(--ziegel);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 .5H16M0 5.500H16M4.500 0V5M12.500 5V10' stroke='%23000' stroke-opacity='.2' fill='none'/%3E%3C/svg%3E");
+}
+[data-licht="nacht"] :is(.haus,.bau-bild){--ziegel:var(--ziegel-nacht,#55252a);}
+[data-licht="nacht"] .panorama{--ziegel:#4f2428;}
+.panorama{--ziegel:#8d3a2b;}
+
+.boden{display:grid;grid-template-columns:1.080fr repeat(7,1fr);gap:1.300cqw;margin-top:1.700cqw;}
+.wochentage{margin-top:0;font-family:var(--schild);font-weight:700;font-size:max(15px,4.200cqw);line-height:1.2;text-align:center;color:#fbeecb;}
+
+.fenster,.luke{position:relative;height:clamp(44px,12.500cqw,54px);width:100%;font-weight:700;font-size:17px;line-height:1;font-variant-numeric:tabular-nums;}
+.fenster{
+  border-radius:50% 50% 3px 3px / 30% 30% 3px 3px;color:var(--glas-text);
+  background:linear-gradient(90deg,transparent calc(50% - .75px),rgba(255,255,255,.16) 0 calc(50% + .75px),transparent 0),linear-gradient(transparent 32%,rgba(255,255,255,.16) 0 calc(32% + 1.500px),transparent 0),var(--glas);
+  box-shadow:inset 0 0 0 2px var(--rahmen),0 3px 0 -1px rgba(0,0,0,.35);
+  padding-top:9px;transition:background-color .18s;
+}
+.fenster.we{--rahmen:#7fc0ac;}
+[data-licht="nacht"] .fenster.we{--rahmen:#4b8a7d;}
+.fenster.an{
+  color:var(--licht-text);
+  background:linear-gradient(90deg,transparent calc(50% - .75px),rgba(150,80,0,.22) 0 calc(50% + .75px),transparent 0),linear-gradient(transparent 32%,rgba(150,80,0,.22) 0 calc(32% + 1.500px),transparent 0),radial-gradient(circle at 50% 70%,#fff0b8,var(--licht) 75%);
+  box-shadow:inset 0 0 0 2px #fff3cf,0 0 10px 1px rgba(255,196,70,.55);
+}
+[data-licht="nacht"] .fenster.an{box-shadow:inset 0 0 0 2px #ffe6a3,0 0 18px 4px rgba(255,186,60,.62);}
+.fenster:disabled{cursor:not-allowed;color:#fbeecb;background:rgba(0,0,0,.26);box-shadow:none;}
+.blind{border-radius:50% 50% 3px 3px / 30% 30% 3px 3px;background:rgba(0,0,0,.1);}
+.feiertag::after{content:"";position:absolute;right:-3px;top:-5px;width:15px;height:12px;background:#d8232a;clip-path:polygon(0 0,100% 50%,0 100%);border-left:2px solid #fff;}
+
+.luke{
+  border-radius:2px;color:var(--luke-text);font-family:var(--schild);font-weight:800;font-size:21px;
+  background:linear-gradient(90deg,transparent calc(50% - .75px),rgba(0,0,0,.3) 0 calc(50% + .75px),transparent 0),repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.1) 6px 7px),var(--luke);
+  box-shadow:inset 0 0 0 2px var(--kupfer-dunkel),0 3px 0 -1px rgba(0,0,0,.35);
+}
+.luke[aria-pressed="true"]{color:var(--licht-text);background:var(--licht);box-shadow:inset 0 0 0 2px #fff3cf;}
+.luke[aria-pressed="mixed"]{box-shadow:inset 0 0 0 2px var(--licht),0 3px 0 -1px rgba(0,0,0,.35);}
+.luke:disabled{opacity:.4;cursor:not-allowed;}
+.nur-maus{display:none;}
+@media (hover:hover){
+  .nur-maus{display:inline;}
+  .fenster:not(:disabled):not(.an):hover{background-color:#6d7f63;}
+  .luke:not(:disabled):hover{filter:brightness(1.22);}
+}
+
+/* ---- Dock: der Zug ist die Auswahl ---- */
+.dock{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 0;background:#23303a;color:#f3ecd9;border-top:6px solid #c99f66;}
+.gleis{flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#5b6c78 transparent;
+  background:linear-gradient(#aab4bb,#aab4bb) 0 calc(100% - 8px)/100% 3px no-repeat,repeating-linear-gradient(90deg,#7a5a3a 0 9px,transparent 9px 22px) 0 100%/100% 8px no-repeat;}
+.zug{display:flex;align-items:flex-end;gap:5px;width:max-content;min-width:100%;padding:4px 16px 9px;}
+.lok{position:relative;flex:none;width:126px;} .lok svg{display:block;width:100%;}
+.lok b{position:absolute;left:10px;top:12px;width:78px;text-align:center;font-family:var(--schild);font-weight:800;font-size:17px;line-height:16px;color:#fff;white-space:nowrap;}
+.wagen{position:relative;flex:none;display:flex;align-items:center;gap:4px;height:40px;margin-bottom:9px;padding-left:12px;border-radius:3px;background:var(--farbe);color:#fff;font-weight:700;white-space:nowrap;}
+.wagen.hell{color:#2b1c00;}
+.wagen::before,.wagen::after{content:"";position:absolute;bottom:-8px;width:12px;height:12px;border-radius:50%;background:#10161a;}
+.wagen::before{left:9px;} .wagen::after{right:9px;}
+.wagen button{width:36px;height:40px;font-size:22px;line-height:1;opacity:.85;}
+.wagen button:hover{opacity:1;}
+.leer{align-self:center;padding:0 8px 6px;color:#c9d3d8;}
+.zug.abfahrt{animation:abfahrt 2.600s cubic-bezier(.5,0,.6,1);}
+@keyframes abfahrt{0%{transform:none;}55%{transform:translateX(105vw);}56%{transform:translateX(-105vw);}100%{transform:none;}}
+
+.speichern{flex:none;min-height:52px;padding:0 24px;border-radius:6px;background:var(--rot);color:#fff;font-family:var(--schild);font-weight:800;font-size:25px;line-height:1;box-shadow:0 4px 0 #7d0d13;}
+.speichern:hover:not(:disabled){background:#dc2a32;}
+.speichern:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #7d0d13;}
+.speichern:disabled{background:#46545e;color:#b9c4ca;box-shadow:0 4px 0 #313d46;cursor:not-allowed;}
+.speichern.fertig{background:#1d7d43;box-shadow:0 4px 0 #0f4d27;}
+
+/* ---- Fahrkarte ---- */
+.fahrkarte{margin:auto;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:6px;background:var(--papier);color:#2a2115;box-shadow:0 24px 60px rgba(0,0,0,.45);color-scheme:light;}
+.fahrkarte::backdrop{background:rgba(8,14,30,.62);}
+.fahrkarte form{padding:20px 24px 24px;border-left:14px solid var(--rot);}
+.fk-kopf{display:flex;align-items:center;justify-content:space-between;}
+.fk-kopf h2{font-family:var(--schild);font-weight:900;font-size:42px;line-height:1;}
+.fk-zu{width:44px;height:44px;margin-right:-12px;font-size:30px;line-height:1;}
+.fk-tage{margin:10px 0 18px;padding:10px 0;border-block:2px dashed #cdb98c;}
+.fahrkarte label{display:block;margin-top:14px;font-weight:700;} .fahrkarte label span{font-weight:400;}
+.fahrkarte :is(input,textarea){display:block;width:100%;margin-top:4px;padding:11px 12px;border:2px solid #a8946a;border-radius:4px;background:#fff;resize:vertical;}
+.fahrkarte :is(input,textarea):focus{outline:3px solid #2f7fb0;outline-offset:0;box-shadow:none;}
+.fahrkarte ::placeholder{color:#75695a;}
+.fk-fehler{color:#b0141b;font-weight:700;margin-top:12px;} .fk-fehler:empty{display:none;}
+.fahrkarte .speichern{width:100%;margin-top:18px;}
+.fk-klein{margin-top:16px;font-size:15px;color:#5c4f3b;}
+.fk-loeschen{margin-top:10px;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:#b0141b;}
+.fk-stempel{display:inline-block;margin:22px 0 18px;padding:6px 16px 4px;border:4px solid #1d7d43;border-radius:6px;color:#1d7d43;font-family:var(--schild);font-weight:900;font-size:44px;line-height:1;transform:rotate(-4deg);}
+
+/* ---- Leitstand ---- */
+.leitstand{margin:36px clamp(16px,3vw,40px) 0;padding:clamp(18px,2.500vw,32px);border-radius:8px;background:#1a262f;color:#eef3f2;}
+.leitstand h2{font-family:var(--schild);font-weight:800;font-size:30px;line-height:1;}
+.ls-spalten{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px 48px;}
+.leute{list-style:none;margin-top:12px;}
+.leute li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;padding:14px 0;border-top:1px solid #3c4d59;}
+.leute input{width:24px;height:24px;margin-top:2px;accent-color:var(--licht);}
+.leute label{font-weight:800;font-size:19px;cursor:pointer;}
+.leute .zeiten,.leute .notiz,.leute .stand{grid-column:2;} .leute .zeiten{color:#ffdc85;overflow-wrap:anywhere;}
+.leute .notiz{overflow-wrap:anywhere;} .leute .stand{font-size:15px;color:#a9b9c1;}
+.leute button{grid-column:3;grid-row:1;padding:6px;color:#ffaba6;text-decoration:underline;text-underline-offset:3px;}
+.treffer{list-style:none;margin-top:12px;} .treffer li{padding:10px 0;border-top:1px solid #3c4d59;font-weight:700;} .treffer span{font-weight:400;color:#a9b9c1;}
+.ls-info{margin-top:12px;color:#c9d3d8;}
+.ls-neu{margin-top:20px;min-height:44px;padding:0 18px;border-radius:6px;background:#33454f;font-weight:700;}
+.im-leitstand .luke{cursor:default;filter:none !important;}
+.im-leitstand .fenster.an{background:color-mix(in oklab,var(--licht) calc(var(--anteil) * 100%),var(--glas));color:var(--licht-text);}
+.im-leitstand .fenster.an.schwach{color:#fff;}
+.im-leitstand .fenster.an:not(.alle){box-shadow:inset 0 0 0 2px var(--rahmen);}
+.im-leitstand .fenster small{display:block;margin-top:3px;font-size:13px;font-weight:600;}
+.im-leitstand .fenster.gewaehlt{outline:3px solid #fff;outline-offset:1px;}
+.tagesinfo{align-self:center;padding:8px 16px;white-space:nowrap;}
+
+.fuss{max-width:1360px;margin:40px auto 0;padding:0 clamp(16px,3vw,40px);font-size:15px;color:var(--tinte-weich);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;}
+.fuss a{color:inherit;margin-right:16px;}
+
+@media (max-width:1040px){
+  .speicher{grid-template-columns:repeat(2,1fr);}
+  .haus:last-child{grid-column:1/-1;justify-self:center;width:50%;}
+  .ls-spalten{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:680px){
+  .speicher{grid-template-columns:minmax(0,1fr);row-gap:40px;}
+  .haus:last-child{width:100%;}
+  .kopf{gap:0 12px;}
+  h1{font-size:clamp(50px,17vw,84px);}
+  #untertitel{grid-column:1/-1;}
+  .knopf-kappe{width:44px;height:44px;} .knopf{padding:12px 10px 8px;}
+  .baustelle{gap:14px;} .bau-bild{width:108px;} .baustelle strong{font-size:25px;}
+  .dock{gap:10px;padding-right:12px;} .dock .speichern{padding:0 16px;font-size:22px;}
+  .tagesinfo{white-space:normal;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+}

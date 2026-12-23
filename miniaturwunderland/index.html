@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Wann passt es dir 2027?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23973a2b'/%3E%3Cpath d='M9 27V14a7 7 0 0 1 14 0v13z' fill='%23ffcf57' stroke='%23ecd9b0' stroke-width='2'/%3E%3Cpath d='M16 7v20M9 17h14' stroke='%23973a2b' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+  <script>
+    // Verschlüsseln geht im Browser nur über https
+    if (location.protocol === 'http:' && location.hostname !== 'localhost') location.protocol = 'https:';
+    // Tag oder Nacht vor dem ersten Bild setzen, damit nichts flackert
+    (function () {
+      var l = null;
+      try { l = localStorage.getItem('mw27_licht'); } catch (e) {}
+      if (!l) l = matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'tag';
+      document.documentElement.dataset.licht = l;
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Gemeinsames Mauerwerk für alle Zeichnungen -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="ziegel" width="16" height="10" patternUnits="userSpaceOnUse">
+        <path d="M0 .5H16M0 5.5H16M4.5 0V5M12.5 5V10" stroke="#000" stroke-opacity=".2" fill="none"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="kopf">
+    <div class="kopf-text">
+      <h1 id="titel">Wann passt es dir 2027?</h1>
+      <p id="untertitel">Jedes Fenster ist ein Tag. Mach überall Licht, wo du Zeit hättest.</p>
+    </div>
+    <button class="knopf" id="licht" type="button">
+      <span class="knopf-kappe" aria-hidden="true"></span>
+      <span class="knopf-schild" id="lichtText">Nacht machen</span>
+    </button>
+    <div class="panorama" id="panorama" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="leitstand" id="leitstand" hidden></section>
+
+    <p class="hinweis" id="ohneSchluessel" hidden><strong>Dieser Link ist unvollständig.</strong> Umschauen geht, speichern nicht. Nimm bitte genau den Link, den du geschickt bekommen hast.</p>
+
+    <div class="baustelle">
+      <div class="bau-bild" id="bau" aria-hidden="true"></div>
+      <p><strong>Januar bis März: noch im Bau.</strong> Die ersten Tage gibt es ab dem 1. April.</p>
+    </div>
+
+    <ul class="legende" id="legende">
+      <li><span class="probe fenster" aria-hidden="true">5</span> <span>Fenster: ein Tag<span class="nur-maus">, mit der Maus auch zum Ziehen</span></span></li>
+      <li><span class="probe luke" aria-hidden="true">14</span> Grüne Luke: die ganze Woche</li>
+      <li><span class="probe fenster feiertag" aria-hidden="true">1</span> Fähnchen: Feiertag in Hamburg</li>
+    </ul>
+
+    <div class="speicher" id="speicher"></div>
+  </main>
+
+  <footer class="fuss">
+    <p>Privat gebastelt, im Geist des Miniatur Wunderlands, aber nicht von ihm.</p>
+    <p><a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+  </footer>
+
+  <div class="dock" id="dock">
+    <div class="gleis">
+      <div class="zug" id="zug" aria-live="polite"></div>
+    </div>
+    <button class="speichern" id="speichernOeffnen" type="button" disabled>Speichern</button>
+  </div>
+
+  <dialog class="fahrkarte" id="fahrkarte" aria-labelledby="fkTitel">
+    <form id="formular" novalidate>
+      <div class="fk-kopf">
+        <h2 id="fkTitel">Deine Fahrkarte</h2>
+        <button class="fk-zu" type="button" data-zu aria-label="Schließen">×</button>
+      </div>
+      <div id="fkEingabe">
+        <p class="fk-tage" id="fkTage"></p>
+        <label for="name">Dein Name</label>
+        <input id="name" type="text" maxlength="40" autocomplete="given-name" required>
+        <label for="notiz">Notiz <span>(freiwillig)</span></label>
+        <textarea id="notiz" rows="2" maxlength="300" placeholder="z. B. im Juli erst ab nachmittags"></textarea>
+        <p class="fk-fehler" id="fkFehler" role="alert"></p>
+        <button class="speichern" id="senden" type="submit">Termine speichern</button>
+        <p class="fk-klein">Name, Tage und Notiz werden verschlüsselt bei GitHub gespeichert. Lesen kann sie nur Filip.</p>
+        <button class="fk-loeschen" id="loeschen" type="button" hidden>Meinen Eintrag löschen</button>
+      </div>
+      <div id="fkFertig" hidden>
+        <p class="fk-stempel">Gespeichert</p>
+        <p id="fkDanke"></p>
+        <p class="fk-klein">Hat sich etwas geändert? Komm mit demselben Browser zurück, dann kannst du deine Tage anpassen.</p>
+        <button class="speichern" type="button" data-zu>Abfahrt</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="fuss">Für den Kalender muss JavaScript eingeschaltet sein.</p></noscript>
+  <script src="szenen.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,2 +1,4 @@
 .DS_Store
 **/.DS_Store
+# Privater Schlüssel für den Miniaturwunderland-Leitstand, nie einchecken
+/leitstand-link.txt
